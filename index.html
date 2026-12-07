@@ -136,7 +136,7 @@ th{font:600 12px var(--mono);text-transform:uppercase;color:var(--mute)}.pts{fon
 </style></head><body><div class="wrap">
 <header><div class="kick">Scouts BSA Troop 321 · Survivor: T321 Edition</div>
 <h1>Troop 321 Skills Trainer</h1>
-<p class="sub">Welcome to the island, castaways. Your patrol is a tribe, and every station is a challenge: win it with Scout skills, teamwork and a cool head. Click a station on the map to learn it. Each station has three parts: <b>Learn It</b> (know your skills), <b>Build It</b> (watch the steps), <b>Test Yourself</b> (a quiz). You pick your patrol level once you are inside a station.</p>
+<p class="sub">Welcome to the island, castaways. Your patrol is a tribe, and every station is a challenge: win it with Scout skills, teamwork and a cool head. Click a station on the map to learn it. Each station has three parts: <b>Learn It</b> (know your skills), <b>Do It</b> (watch the steps), <b>Test Yourself</b> (a quiz). You pick your patrol level once you are inside a station.</p>
 <div id="lvbox" hidden><div class="lvlab">Your level</div><div class="lv" id="glv"></div></div></header>
 <main id="map"></main>
 <main id="st" hidden></main>
@@ -261,7 +261,7 @@ function openStation(id,tab){
   $('#st').innerHTML=`<div class="top"><button class="back" id="bk">← Map</button><h2 class="stt">Station ${ORDER.indexOf(S.id)+1}: ${S.name} <span class="skn">(${NINFO[S.id].skill})</span></h2></div>
   <p class="sub">${S.scenario}</p>
   ${(NINFO[S.id].res||[]).length?`<p class="res"><b>Learn more:</b> ${NINFO[S.id].res.map(r=>`<a href="${r.u}" target="_blank" rel="noopener">${r.t} ↗</a>`).join('<span aria-hidden="true"> · </span>')}</p>`:''}
-  <nav class="tabs" role="tablist">${[['name','Learn It'],['build','Build It'],['test','Test Yourself']].map(([k,t])=>`<button role="tab" data-k="${k}" aria-selected="${k===cur.tab}">${t}</button>`).join('')}</nav><div id="body"></div>`;
+  <nav class="tabs" role="tablist">${[['name','Learn It'],['build','Do It'],['test','Test Yourself']].map(([k,t])=>`<button role="tab" data-k="${k}" aria-selected="${k===cur.tab}">${t}</button>`).join('')}</nav><div id="body"></div>`;
   $('#bk').onclick=()=>{stopAuto();stopClock();drawMap();window.scrollTo(0,0)};
   document.querySelectorAll('nav.tabs button').forEach(b=>b.onclick=()=>{cur.tab=b.dataset.k;stopAuto();stopClock();document.querySelectorAll('nav.tabs button').forEach(x=>x.setAttribute('aria-selected',x===b));renderTab()});
   renderTab();window.scrollTo(0,0);
@@ -279,7 +279,7 @@ function renderName(S){
     document.querySelectorAll('.rev').forEach(b=>b.onclick=()=>{const i=b.dataset.i;const h=document.getElementById('n'+i).hidden;document.getElementById('n'+i).hidden=!h;document.getElementById('u'+i).hidden=!h;b.textContent=h?'Hide details':'Show details'})};
   draw();
 }
-/* ---------- Build It ---------- */
+/* ---------- Do It ---------- */
 const sim={i:0,auto:null,played:{}};
 function stopAuto(){if(sim.auto){clearTimeout(sim.auto);sim.auto=null}}
 let clk=null;function stopClock(){if(clk){clearInterval(clk);clk=null}}
@@ -985,7 +985,7 @@ const SC4={
  const B=[...W,{t:'Handle a complex scene',cap:'Worse conditions or a new hazard? Lead, keep caring and update SOAP notes.',sc:SC4.complex,dur:6}];
  ST.s4.steps={T,W,B};}
 /* ================= Extra content from Troop Leader Resources (troopleader.scouting.org) =================
-   New Learn It cards and Build It "Skill tips". Cards with ids not listed in a station's idPlan show in Learn It but are not quizzed. */
+   New Learn It cards and Do It "Skill tips". Cards with ids not listed in a station's idPlan show in Learn It but are not quizzed. */
 {const card=(bg,inner)=>`<rect width="200" height="140" fill="${bg}"/>${inner}`;
  const lbl=(x,y,t,c)=>tx(x,y,t,{s:13,f:c||'#14202e'});
 
