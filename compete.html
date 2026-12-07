@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Troop 321 Competition Mode</title>
 <style>
-:root{--bg:#fbfaf2;--ink:#14202e;--mute:#5a6b7b;--line:#d9d3bd;--card:#fff;--B:#1d6fd8;--G:#d6336c;--ok:#1a8f4c;--bad:#c0304a}
+:root{--bg:#fbfaf2;--ink:#14202e;--mute:#5a6b7b;--line:#d9d3bd;--card:#fff;--B:#1d6fd8;--G:#15803d;--ok:#1a8f4c;--bad:#c0304a}
 *{box-sizing:border-box}
 html,body{margin:0;background:var(--bg);color:var(--ink);font-family:Archivo,"Segoe UI",system-ui,-apple-system,Arial,sans-serif}
 body{min-height:100vh;padding:16px}
@@ -82,6 +82,24 @@ select{font:inherit;padding:8px 10px;border:2px solid var(--line);border-radius:
 .end .fin div{border-radius:20px;color:#fff;padding:18px 34px;min-width:220px}
 .end .fin .B{background:var(--B)}.end .fin .G{background:var(--G)}
 .end .fin .n{font-size:clamp(20px,2.4vw,32px);font-weight:800}.end .fin .s{font-size:clamp(44px,7vw,96px);font-weight:900;line-height:1}
+
+#fx{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:50}
+.trophy{width:clamp(140px,22vw,260px);height:auto;margin:0 auto;display:block;animation:tpop .9s cubic-bezier(.2,1.6,.4,1) both,tbob 2.2s ease-in-out .9s infinite;filter:drop-shadow(0 10px 14px rgba(0,0,0,.25))}
+.trophy .shine{animation:tshine 2.4s ease-in-out infinite;transform-origin:center}
+@keyframes tpop{from{transform:scale(0) rotate(-25deg);opacity:0}to{transform:scale(1) rotate(0);opacity:1}}
+@keyframes tbob{50%{transform:translateY(-12px) rotate(2deg)}}
+@keyframes tshine{0%,100%{opacity:.15}50%{opacity:.75}}
+.end .big{animation:bigin .8s .3s cubic-bezier(.2,1.5,.4,1) both}
+.end .big.B{color:var(--B)}.end .big.G{color:var(--G)}
+.end .cong{font-size:clamp(18px,2.4vw,32px);font-weight:800;color:var(--mute);animation:bigin .8s .1s both}
+@keyframes bigin{from{transform:scale(.3);opacity:0}to{transform:scale(1);opacity:1}}
+.end .fin .win{animation:wglow 1.2s ease-in-out infinite alternate;outline:6px solid #ffd43b}
+@keyframes wglow{from{transform:scale(1);box-shadow:0 0 0 0 rgba(255,212,59,.7)}to{transform:scale(1.05);box-shadow:0 0 36px 10px rgba(255,212,59,.7)}}
+.stars{display:flex;justify-content:center;gap:10px;font-size:clamp(28px,4vw,56px)}
+.stars span{display:inline-block;animation:twk 1.4s ease-in-out infinite}
+.stars span:nth-child(2){animation-delay:.2s}.stars span:nth-child(3){animation-delay:.4s}.stars span:nth-child(4){animation-delay:.6s}.stars span:nth-child(5){animation-delay:.8s}
+@keyframes twk{50%{transform:scale(1.4) rotate(15deg)}}
+@media (prefers-reduced-motion:reduce){.trophy,.trophy .shine,.end .big,.end .cong,.end .fin .win,.stars span{animation:none}}
 .hide{display:none!important}
 .kbd{color:var(--mute);font-size:13px;margin-top:10px}
 </style>
@@ -124,7 +142,7 @@ select{font:inherit;padding:8px 10px;border:2px solid var(--line);border-radius:
    <p class="note" id="sum" style="margin:0 0 12px"></p>
    <div class="row">
     <div><label class="f" for="t1" style="color:var(--B)">Team 1 (blue)</label><select id="t1" class="tsel"></select></div>
-    <div><label class="f" for="t2" style="color:var(--G)">Team 2 (pink)</label><select id="t2" class="tsel"></select></div>
+    <div><label class="f" for="t2" style="color:var(--G)">Team 2 (green)</label><select id="t2" class="tsel"></select></div>
    </div>
    <p class="note" id="tnote"></p>
   </div>
@@ -149,7 +167,7 @@ select{font:inherit;padding:8px 10px;border:2px solid var(--line);border-radius:
 
 <section id="end" class="hide end"></section>
 </div>
-<iframe id="src" src="index.html" title="question source" style="display:none" tabindex="-1" aria-hidden="true"></iframe>
+<iframe id="src" title="question source" style="display:none" tabindex="-1" aria-hidden="true"></iframe>
 
 <script>
 (function(){
@@ -163,30 +181,28 @@ const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math
 const esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;');
 
 /* ---------- load the questions from the trainer page (same site) ---------- */
-const EXTRACT=`(()=>{const lvs=['T','W','B'];return JSON.stringify(ORDER.filter(id=>ST[id]).map(id=>{const S=ST[id];const plan=S.idPlan||null;const G={};for(const L of lvs){G[L]=(plan?plan[L]:[['t',3],['s',2]]).map(x=>x[0])}const all=new Set([].concat(...lvs.map(L=>G[L])));const NI=(typeof NINFO!=='undefined'&&NINFO[id])||{};return{id,name:NI.skill||S.name,ic:NI.ic||'',G,Q:S.qb.map((q,i)=>({i,c:q.c,lv:q.lv,q:q.q,a:q.a,w:q.w,e:q.e||''})),P:S.items.map((it,i)=>({i,n:it.n,u:it.u||'',d:it.d,id:it.id,lv:it.lv||'TWB'})).filter(p=>all.has(p.id)),C:S.items.map(it=>({n:it.n,u:it.u||''}))}}))})()`;
 function load(){
-  const f=$('#src');
-  const go=()=>{
+  const f=$('#src');let got=false;
+  const fail=m=>{if(got)return;got=true;$('#loading').classList.add('hide');const b=$('#loaderr');b.classList.remove('hide');b.innerHTML='<b>Could not load the questions.</b> Keep <code>compete.html</code> in the same folder as <code>index.html</code> and reload.<br><small>'+esc(m||'')+'</small>'};
+  window.addEventListener('message',ev=>{
+    if(got||ev.source!==f.contentWindow||!ev.data||typeof ev.data.t321data!=='string')return;
     try{
-      DATA=JSON.parse(f.contentWindow.eval(EXTRACT));
+      DATA=JSON.parse(ev.data.t321data);
       DATA.forEach(s=>BY[s.id]=s);
-      f.remove();
+      got=true;f.remove();
       $('#loading').classList.add('hide');
       showSetup();
-    }catch(e){
-      $('#loading').classList.add('hide');
-      const m=$('#loaderr');m.classList.remove('hide');
-      m.innerHTML='<b>Could not load the questions.</b> This page reads them from <code>index.html</code>, so it must be opened from the website (or any web server), not as a file on your computer. <br><small>'+esc(e&&e.message||e)+'</small>';
-    }
-  };
-  f.addEventListener('load',go,{once:true});
+    }catch(e){got=false;fail(e&&e.message||e)}
+  });
+  f.src='index.html#export';
+  setTimeout(()=>fail('Timed out waiting for index.html.'),20000);
 }
 
 /* ---------- setup ---------- */
 const cfg={sel:new Set(),lv:'T',n:20,timer:0,pics:true};
 function inLv(lv,L){return (lv||'TWB').includes(L)}
 function stCount(s,L,pics){
-  const q=s.Q.filter(x=>inLv(x.lv,L)).length;
+  const q=s.Q.filter(x=>inLv(x.lv,L)&&(x.q||(x.g&&x.g.length))).length;
   const p=pics?s.P.filter(x=>s.G[L].includes(x.id)&&inLv(x.lv,L)).length:0;
   return q+p;
 }
@@ -221,6 +237,8 @@ function buildSetup(){
   $('#start').onclick=()=>startGame();
   for(const id of ['#t1','#t2']){$(id).innerHTML=NAMES.map(n=>`<option>${esc(n)}</option>`).join('');$(id).onchange=checkTeams}
   $('#t1').value='Boys';$('#t2').value='Girls';
+  /* opened from a station: preselect that station and its level */
+  try{const qp=new URLSearchParams(location.search),ps=qp.get('station'),pl=qp.get('level');if(pl&&['T','W','B'].includes(pl))cfg.lv=pl;if(ps&&BY[ps])cfg.sel.add(ps)}catch(e){}
 }
 function refreshSetup(){
   let total=0;
@@ -259,11 +277,12 @@ function makeRefs(){
   const L=cfg.lv, per=[];
   for(const id of cfg.sel){
     const s=BY[id], list=[];
-    s.Q.filter(x=>inLv(x.lv,L)).forEach(x=>list.push({s:id,k:'q',i:x.i}));
+    s.Q.filter(x=>inLv(x.lv,L)&&(x.q||(x.g&&x.g.length))).forEach(x=>list.push(x.g?{s:id,k:'q',i:x.i,g:x.g[Math.floor(Math.random()*x.g.length)]}:{s:id,k:'q',i:x.i}));
     if(cfg.pics){
       const pool=s.P.filter(x=>s.G[L].includes(x.id)&&inLv(x.lv,L));
       pool.forEach(p=>{
-        const wr=shuf(pool.filter(o=>o.n!==p.n).map(o=>o.n));
+        const same=pool.filter(o=>o.c===p.c&&o.n!==p.n);
+        const wr=shuf((same.length>=3?same:pool.filter(o=>o.n!==p.n)).map(o=>o.n));
         const uniq=[...new Set(wr)].slice(0,3);
         if(uniq.length===3)list.push({s:id,k:'p',i:p.i,w:uniq});
       });
@@ -280,12 +299,13 @@ function makeRefs(){
 function hydrate(r,raw){
   const s=BY[r.s];
   if(r.k==='q'){
-    const q=s.Q.find(x=>x.i===r.i);
+    const q=r.g||s.Q.find(x=>x.i===r.i);
     const card=findCard(s,q.a);
     return {q:q.q,a:q.a,w:q.w,e:q.e,card,sname:s.name};
   }
   const p=s.P.find(x=>x.i===r.i);
-  return {q:'What is this?',a:p.n,w:r.w,e:'',d:p.d,card:{n:p.n,u:p.u},sname:s.name};
+  const PQ={'Map symbol':'What does this topographic map symbol or feature show?','Compass':'Which part of a baseplate compass is this?','Landform':'Which landform do these contour lines show?','Course':'In orienteering, what is this?','Method':'In orienteering, what is this?'};
+  return {q:(r.s==='s2'&&PQ[p.c])||'In '+s.name+', what is this?',a:p.n,w:r.w,e:'',d:p.d,card:{n:p.n,u:p.u},sname:s.name};
 }
 function findCard(s,ans){
   const a=String(ans).toLowerCase();let best=null;
@@ -406,18 +426,47 @@ function next(){
   }
   G.phase='pick';G.team=null;G.tried=[];G.wrong=[];G.result=null;save();render();
 }
+
+/* ---------- celebration: confetti and fireworks ---------- */
+let fxId=null;
+function stopFx(){if(fxId){cancelAnimationFrame(fxId);fxId=null}const c=document.getElementById('fx');if(c)c.remove()}
+function celebrate(w){
+  stopFx();
+  if(window.matchMedia&&matchMedia('(prefers-reduced-motion:reduce)').matches)return;
+  const cv=document.createElement('canvas');cv.id='fx';document.body.appendChild(cv);
+  const x=cv.getContext('2d');let W=cv.width=innerWidth,H=cv.height=innerHeight;
+  const base=w==='B'?['#1d6fd8','#6aa8f5','#bcd8ff']:w==='G'?['#15803d','#4cc27a','#b6f0cb']:['#1d6fd8','#15803d','#6aa8f5','#4cc27a'];
+  const cols=[...base,'#ffd43b','#ffffff','#ff9f1c'];
+  const P=[];
+  const conf=n=>{for(let i=0;i<n;i++)P.push({k:'c',x:Math.random()*W,y:-20-Math.random()*H*.5,vx:(Math.random()-.5)*3,vy:2+Math.random()*4,s:6+Math.random()*8,r:Math.random()*6,vr:(Math.random()-.5)*.3,c:cols[Math.floor(Math.random()*cols.length)],l:1})};
+  const burst=()=>{const bx=W*(.15+Math.random()*.7),by=H*(.12+Math.random()*.4),col=cols[Math.floor(Math.random()*cols.length)];for(let i=0;i<70;i++){const a=Math.PI*2*i/70,v=2+Math.random()*5;P.push({k:'f',x:bx,y:by,vx:Math.cos(a)*v,vy:Math.sin(a)*v,s:3,c:col,l:1})}};
+  conf(220);
+  const t0=performance.now();let lastB=0;
+  const step=t=>{
+    const el=t-t0;x.clearRect(0,0,W,H);
+    if(el<7000){if(el-lastB>650){burst();lastB=el}if(el<4500&&Math.random()<.6)conf(4)}
+    for(let i=P.length-1;i>=0;i--){const p=P[i];
+      if(p.k==='c'){p.x+=p.vx+Math.sin(p.y/40);p.y+=p.vy;p.r+=p.vr;x.save();x.translate(p.x,p.y);x.rotate(p.r);x.fillStyle=p.c;x.fillRect(-p.s/2,-p.s/4,p.s,p.s/2);x.restore();if(p.y>H+30)P.splice(i,1)}
+      else{p.x+=p.vx;p.y+=p.vy;p.vy+=.06;p.vx*=.985;p.l-=.014;x.globalAlpha=Math.max(p.l,0);x.fillStyle=p.c;x.beginPath();x.arc(p.x,p.y,p.s,0,7);x.fill();x.globalAlpha=1;if(p.l<=0)P.splice(i,1)}}
+    if(P.length||el<7000)fxId=requestAnimationFrame(step);else stopFx();
+  };
+  fxId=requestAnimationFrame(step);
+}
 function finish(){
   G.done=true;clearSaved();stopTimer();
   $('#game').classList.add('hide');$('#setup').classList.add('hide');
   const w=G.sc.B>G.sc.G?'B':G.sc.G>G.sc.B?'G':null;
   const e=$('#end');e.classList.remove('hide');
   $('#subline').textContent='Final result';
-  e.innerHTML=`<div class="panel"><div class="big">${w?esc(TEAMS[w])+' win!':'It is a tie!'}</div>
-  <div class="fin"><div class="B"><div class="n">${esc(TEAMS.B)}</div><div class="s">${G.sc.B}</div></div><div class="G"><div class="n">${esc(TEAMS.G)}</div><div class="s">${G.sc.G}</div></div></div>
+  e.innerHTML=`<div class="panel"><svg class="trophy" viewBox="0 0 200 200" role="img" aria-label="Trophy"><defs><linearGradient id="gd" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffe680"/><stop offset=".5" stop-color="#ffc400"/><stop offset="1" stop-color="#d99100"/></linearGradient></defs><path d="M50 40C20 40 14 80 52 98M150 40c30 0 36 40-2 58" fill="none" stroke="#d99100" stroke-width="10" stroke-linecap="round"/><path d="M50 30h100v36c0 34-22 56-50 56S50 100 50 66Z" fill="url(#gd)" stroke="#b27800" stroke-width="4"/><path class="shine" d="M64 40h14v44c-10-8-14-24-14-44Z" fill="#fff"/><rect x="90" y="120" width="20" height="30" fill="url(#gd)" stroke="#b27800" stroke-width="3"/><path d="M60 150h80l8 28H52Z" fill="#8a5a2b" stroke="#5c3a18" stroke-width="3"/><rect x="72" y="158" width="56" height="12" rx="3" fill="#ffd43b"/><path d="M100 42l7 15 16 2-12 11 3 16-14-8-14 8 3-16-12-11 16-2Z" fill="#fff6c8" stroke="#b27800" stroke-width="2"/></svg><div class="cong">${w?'Congratulations!':'What a match!'}</div><div class="big ${w||''}">${w?esc(TEAMS[w])+' win!':'It is a tie!'}</div>
+  <div class="stars" aria-hidden="true"><span>⭐</span><span>🎉</span><span>🏆</span><span>🎉</span><span>⭐</span></div>
+  <div class="fin"><div class="B${w==='B'?' win':''}"><div class="n">${esc(TEAMS.B)}</div><div class="s">${G.sc.B}</div></div><div class="G${w==='G'?' win':''}"><div class="n">${esc(TEAMS.G)}</div><div class="s">${G.sc.G}</div></div></div>
   <p class="note">${LVN[G.cfg.lv]} level, ${G.refs.length} question${G.refs.length==1?'':'s'}${G.tb?' including '+G.tb+' tie-breaker'+(G.tb==1?'':'s'):''}.</p>
-  <div class="ctl" style="justify-content:center"><button class="btn pri" id="again">Play again with the same settings</button><button class="btn" id="newg">New setup</button></div></div>`;
-  $('#again').onclick=()=>{e.classList.add('hide');startGame()};
-  $('#newg').onclick=()=>{e.classList.add('hide');showSetup()};
+  <div class="ctl" style="justify-content:center"><button class="btn pri" id="again">Play again with the same settings</button><button class="btn" id="cel">🎊 Celebrate again</button><button class="btn" id="newg">New setup</button></div></div>`;
+  $('#again').onclick=()=>{stopFx();e.classList.add('hide');startGame()};
+  $('#cel').onclick=()=>celebrate(w);
+  celebrate(w);
+  $('#newg').onclick=()=>{stopFx();e.classList.add('hide');showSetup()};
 }
 
 /* ---------- controls ---------- */
