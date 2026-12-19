@@ -409,7 +409,7 @@ function hydrate(r,raw){
   }
   const p=s.P.find(x=>x.i===r.i);
   const PQ={'Map symbol':'What does this topographic map symbol or feature show?','Compass':'Which part of a baseplate compass is this?','Landform':'Which landform do these contour lines show?','Course':'In orienteering, what is this?','Method':'In orienteering, what is this?'};
-  const PQ16={'Folding':'Which stage of folding the U.S. flag is shown?','Displaying':'Which way of displaying the U.S. flag is shown?','Raising and lowering':'Which way of displaying the U.S. flag is shown?'};
+  const PQ16={'Folding':'Which stage of folding the U.S. flag is shown?','Displaying':'Which way of displaying the U.S. flag is shown?','Raising and lowering':'Which way of displaying the U.S. flag is shown?','Ceremonies':'Which flag ceremony step or display is shown?'};
   return {q:(r.s==='s2'&&PQ[p.c])||(r.s==='s16'&&PQ16[p.c])||'In '+s.name+', what is this?',a:p.n,w:r.w,e:'',d:p.d,card:{n:p.n,u:p.u},sname:s.name};
 }
 function findCard(s,ans){
