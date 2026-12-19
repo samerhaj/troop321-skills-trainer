@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Troop 321 Competition Mode</title>
 <style>
-:root{--bg:#fbfaf2;--ink:#14202e;--mute:#5a6b7b;--line:#d9d3bd;--card:#fff;--B:#1d6fd8;--G:#15803d;--ok:#1a8f4c;--bad:#c0304a}
+:root{--bg:#fbfaf2;--ink:#14202e;--mute:#5a6b7b;--line:#d9d3bd;--card:#fff;--ok:#1a8f4c;--bad:#c0304a}
 *{box-sizing:border-box}
 html,body{margin:0;background:var(--bg);color:var(--ink);font-family:Archivo,"Segoe UI",system-ui,-apple-system,Arial,sans-serif}
 body{min-height:100vh;padding:16px}
@@ -42,21 +42,12 @@ select{font:inherit;padding:8px 10px;border:2px solid var(--line);border-radius:
 .resume{border-color:var(--ink);background:#fff7d6}
 .err{border-color:var(--bad);background:#fdeaee}
 /* game */
-.score{display:grid;grid-template-columns:1fr auto 1fr;gap:12px;align-items:stretch;margin-bottom:10px}
-.team{border-radius:18px;padding:12px 18px;color:#fff;display:flex;justify-content:space-between;align-items:center;border:5px solid transparent;transition:transform .15s}
-.team.B{background:var(--B)}.team.G{background:var(--G)}
-.team.act{border-color:#ffd43b;transform:scale(1.02);box-shadow:0 0 0 4px rgba(255,212,59,.45)}
-.team .nm{font-size:clamp(20px,2.6vw,36px);font-weight:800}
-.team .sc{font-size:clamp(40px,6vw,84px);font-weight:900;line-height:1}
-.mid{display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;min-width:150px;color:var(--mute);font-weight:700;font-size:clamp(13px,1.3vw,18px)}
-.mid b{color:var(--ink);font-size:clamp(18px,2vw,28px)}
 .qbox{background:var(--card);border:2px solid var(--line);border-radius:20px;padding:clamp(14px,2vw,28px)}
 .qmeta{color:var(--mute);font-weight:700;font-size:clamp(12px,1.2vw,16px);text-transform:uppercase;letter-spacing:.04em;margin-bottom:8px}
 .qart{max-width:420px;margin:0 auto 12px;border:2px solid var(--line);border-radius:14px;overflow:hidden;background:#fff}
 .qart svg{display:block;width:100%;height:auto}
 .q{font-size:clamp(22px,3vw,42px);font-weight:800;line-height:1.2;margin:0 0 16px}
 .opts{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-@media(max-width:700px){.opts{grid-template-columns:1fr}.score{grid-template-columns:1fr 1fr}.mid{grid-column:1/-1;order:-1}}
 .opt{text-align:left;border:3px solid var(--line);background:#fff;border-radius:16px;padding:clamp(12px,1.6vw,22px);font-size:clamp(18px,2.2vw,30px);font-weight:700;color:var(--ink);display:flex;gap:12px;align-items:flex-start}
 .opt .k{flex:none;width:2em;height:2em;border-radius:50%;background:var(--ink);color:#fff;display:grid;place-items:center;font-size:.7em}
 .opt:disabled{cursor:default}
@@ -64,13 +55,8 @@ select{font:inherit;padding:8px 10px;border:2px solid var(--line);border-radius:
 .opt.ok{background:#dff5e6;border-color:var(--ok)}
 .opt.bad{background:#fde3e8;border-color:var(--bad)}
 .opt.gone{opacity:.3;text-decoration:line-through}
-.banner{border-radius:14px;padding:12px 16px;margin:0 0 14px;font-weight:800;font-size:clamp(18px,2.4vw,32px);color:#fff;display:flex;justify-content:space-between;align-items:center;gap:10px}
-.banner.B{background:var(--B)}.banner.G{background:var(--G)}.banner.n{background:var(--ink)}
+.banner{background:var(--tc,var(--ink));border-radius:14px;padding:12px 16px;margin:0 0 14px;font-weight:800;font-size:clamp(18px,2.4vw,32px);color:#fff;display:flex;justify-content:space-between;align-items:center;gap:10px}
 .timer{font-size:1.2em;font-variant-numeric:tabular-nums;background:rgba(0,0,0,.25);border-radius:10px;padding:2px 12px}
-.pickteam{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:16px}
-.pickteam button{border:0;border-radius:18px;padding:clamp(16px,2.4vw,32px);color:#fff;font-weight:900;font-size:clamp(20px,3vw,40px)}
-.pickteam .B{background:var(--B)}.pickteam .G{background:var(--G)}
-.pickteam small{display:block;font-size:.4em;font-weight:600;opacity:.85}
 .res{margin-top:16px;border-radius:14px;padding:14px 18px;font-size:clamp(16px,1.9vw,26px);font-weight:700}
 .res.ok{background:#dff5e6;color:#0f5a30}.res.bad{background:#fde3e8;color:#8f1b33}
 .learn{margin-top:12px;border:2px dashed var(--line);border-radius:14px;padding:12px 16px;font-size:clamp(15px,1.5vw,20px)}
@@ -78,10 +64,6 @@ select{font:inherit;padding:8px 10px;border:2px solid var(--line);border-radius:
 .ctl{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end;margin-top:14px}
 .end{text-align:center}
 .end .big{font-size:clamp(34px,6vw,84px);font-weight:900;margin:10px 0}
-.end .fin{display:flex;gap:16px;justify-content:center;flex-wrap:wrap;margin:16px 0}
-.end .fin div{border-radius:20px;color:#fff;padding:18px 34px;min-width:220px}
-.end .fin .B{background:var(--B)}.end .fin .G{background:var(--G)}
-.end .fin .n{font-size:clamp(20px,2.4vw,32px);font-weight:800}.end .fin .s{font-size:clamp(44px,7vw,96px);font-weight:900;line-height:1}
 
 #fx{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:50}
 .trophy{width:clamp(140px,22vw,260px);height:auto;margin:0 auto;display:block;animation:tpop .9s cubic-bezier(.2,1.6,.4,1) both,tbob 2.2s ease-in-out .9s infinite;filter:drop-shadow(0 10px 14px rgba(0,0,0,.25))}
@@ -90,10 +72,8 @@ select{font:inherit;padding:8px 10px;border:2px solid var(--line);border-radius:
 @keyframes tbob{50%{transform:translateY(-12px) rotate(2deg)}}
 @keyframes tshine{0%,100%{opacity:.15}50%{opacity:.75}}
 .end .big{animation:bigin .8s .3s cubic-bezier(.2,1.5,.4,1) both}
-.end .big.B{color:var(--B)}.end .big.G{color:var(--G)}
 .end .cong{font-size:clamp(18px,2.4vw,32px);font-weight:800;color:var(--mute);animation:bigin .8s .1s both}
 @keyframes bigin{from{transform:scale(.3);opacity:0}to{transform:scale(1);opacity:1}}
-.end .fin .win{animation:wglow 1.2s ease-in-out infinite alternate;outline:6px solid #ffd43b}
 @keyframes wglow{from{transform:scale(1);box-shadow:0 0 0 0 rgba(255,212,59,.7)}to{transform:scale(1.05);box-shadow:0 0 36px 10px rgba(255,212,59,.7)}}
 .stars{display:flex;justify-content:center;gap:10px;font-size:clamp(28px,4vw,56px)}
 .stars span{display:inline-block;animation:twk 1.4s ease-in-out infinite}
@@ -102,11 +82,55 @@ select{font:inherit;padding:8px 10px;border:2px solid var(--line);border-radius:
 @media (prefers-reduced-motion:reduce){.trophy,.trophy .shine,.end .big,.end .cong,.end .fin .win,.stars span{animation:none}}
 .hide{display:none!important}
 .kbd{color:var(--mute);font-size:13px;margin-top:10px}
+
+.t0{--tc:#1d6fd8}.t1{--tc:#15803d}.t2{--tc:#d9480f}.t3{--tc:#7048e8}.t4{--tc:#c2255c}.t5{--tc:#0b7285}
+.av{display:inline-grid;place-items:center;border-radius:50%;width:var(--s,56px);height:var(--s,56px);font-size:calc(var(--s,56px)*.58);background:var(--bg,#ddd);border:3px solid rgba(255,255,255,.9);box-shadow:0 1px 4px rgba(0,0,0,.25);flex:none;overflow:hidden;line-height:1}
+.av img{width:100%;height:100%;object-fit:cover}
+/* team setup */
+#tcards{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:12px;margin:12px 0}
+.tcard{border:4px solid var(--tc);border-radius:18px;background:#fff;padding:12px 14px}
+.thead{display:flex;align-items:center;justify-content:space-between;margin-bottom:8px}
+.tlab{font-weight:900;color:var(--tc);font-size:clamp(16px,1.6vw,22px)}
+.tcard select{width:100%;font-size:clamp(16px,1.6vw,22px);font-weight:800;padding:10px 12px}
+.cin{width:100%;font:inherit;font-size:clamp(16px,1.6vw,22px);font-weight:800;padding:10px 12px;border:2px solid var(--line);border-radius:10px;margin-top:8px}
+.avlab{font-weight:700;font-size:14px;color:var(--mute);margin:10px 0 4px}
+.avgrid{display:flex;flex-wrap:wrap;gap:6px}
+.avb{border:3px solid transparent;background:none;border-radius:50%;padding:0;line-height:0}
+.avb[aria-pressed=true]{border-color:var(--ink);box-shadow:0 0 0 3px #ffd43b}
+.avb .av{border-width:2px}
+.avb.pic .av{border-color:#ffd43b}
+/* game */
+.scorebar{display:grid;grid-template-columns:repeat(var(--n,2),minmax(0,1fr));gap:10px;margin-bottom:8px}
+.team{border-radius:18px;padding:10px 14px;color:#fff;background:var(--tc);display:flex;align-items:center;gap:10px;border:5px solid transparent;transition:transform .15s;min-width:0}
+.team.act{border-color:#ffd43b;transform:scale(1.03);box-shadow:0 0 0 4px rgba(255,212,59,.45)}
+.team .nm{flex:1;min-width:0;font-size:clamp(16px,2.4vw,34px);font-weight:800;line-height:1.1;overflow-wrap:break-word}
+.team .sc{font-size:clamp(34px,5.5vw,80px);font-weight:900;line-height:1}
+.scorebar[data-n="4"] .team,.scorebar[data-n="5"] .team,.scorebar[data-n="6"] .team{flex-wrap:wrap;padding:8px 10px;gap:6px}
+.scorebar[data-n="4"] .nm,.scorebar[data-n="5"] .nm,.scorebar[data-n="6"] .nm{order:3;flex:1 0 100%;font-size:clamp(14px,1.6vw,22px)}
+.scorebar[data-n="4"] .sc,.scorebar[data-n="5"] .sc,.scorebar[data-n="6"] .sc{margin-left:auto}
+.scorebar[data-n="4"] .sc,.scorebar[data-n="5"] .sc,.scorebar[data-n="6"] .sc{font-size:clamp(30px,4vw,56px)}
+.mid{display:flex;gap:14px;flex-wrap:wrap;justify-content:center;align-items:baseline;text-align:center;color:var(--mute);font-weight:700;font-size:clamp(13px,1.3vw,18px);margin-bottom:10px}
+.mid b{color:var(--ink);font-size:clamp(16px,1.6vw,22px)}
+.banner .bl{display:flex;align-items:center;gap:10px}
+.pickteam{display:grid;grid-template-columns:repeat(var(--cols,2),1fr);gap:12px;margin-top:16px}
+.pickteam button{border:0;border-radius:18px;padding:clamp(12px,1.8vw,24px);background:var(--tc);color:#fff;font-weight:900;font-size:clamp(18px,2.6vw,36px);display:flex;align-items:center;justify-content:center;gap:12px;text-align:left}
+.pickteam small{display:block;font-size:.4em;font-weight:600;opacity:.85}
+@media(max-width:700px){.opts{grid-template-columns:1fr}.scorebar{grid-template-columns:repeat(2,1fr)}.pickteam{grid-template-columns:1fr 1fr}}
+/* result */
+.wav{display:flex;justify-content:center;gap:12px;margin:6px 0}
+.end .big.tw{color:var(--tc)}
+.rank{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;margin:16px 0}
+.rk{border-radius:20px;color:#fff;background:var(--tc);padding:16px 26px;min-width:200px;display:flex;flex-direction:column;align-items:center;gap:4px}
+.rk .md{font-size:clamp(24px,3vw,40px)}
+.rk .n{font-size:clamp(18px,2.2vw,30px);font-weight:800;overflow-wrap:anywhere}
+.rk .s{font-size:clamp(40px,6vw,88px);font-weight:900;line-height:1}
+.rk.win{animation:wglow 1.2s ease-in-out infinite alternate;outline:6px solid #ffd43b}
+@media (prefers-reduced-motion:reduce){.rk.win{animation:none}}
 </style>
 </head>
 <body>
 <div class="wrap">
-<div class="top"><div><h1>Competition Mode</h1><p class="sub" id="subline">Pick the stations and the level. One team answers each question.</p></div><div><a class="btn" href="index.html" style="text-decoration:none;display:inline-block">&larr; Back to the trainer</a></div></div>
+<div class="top"><div><h1>Competition Mode</h1><p class="sub" id="subline">Choose the teams. One team answers each question.</p></div><div><a class="btn" href="index.html" style="text-decoration:none;display:inline-block">&larr; Back to the trainer</a></div></div>
 
 <div id="loading" class="panel">Loading the questions&hellip;</div>
 <div id="loaderr" class="panel err hide"></div>
@@ -114,55 +138,48 @@ select{font:inherit;padding:8px 10px;border:2px solid var(--line);border-radius:
 <section id="setup" class="hide">
  <div id="step1">
   <div id="resume" class="panel resume hide"></div>
-  <div class="panel"><h2>1. Stations</h2>
+  <div class="panel"><h2>How many teams?</h2><div class="seg" id="ncount"></div><p class="note">Pick two to six teams. Each team can be a patrol or any name you type, with its own avatar.</p></div>
+  <div id="tcards"></div>
+  <p class="note" id="tnote"></p>
+  <div class="ctl" style="justify-content:flex-start"><button class="btn pri" id="tonext" style="font-size:clamp(18px,2vw,26px);padding:14px 28px">Next: choose the stations &rarr;</button></div>
+ </div>
+ <div id="step2" class="hide">
+  <p class="note" id="sum" style="margin:0 0 8px"></p>
+  <div class="panel"><h2>Stations</h2>
     <div class="top" style="margin:0 0 8px"><span class="note" id="stnote"></span><span><button class="btn sm" id="all">Select all</button> <button class="btn sm" id="none">Clear</button></span></div>
     <div class="grid" id="stgrid"></div>
   </div>
   <div class="row">
-    <div class="panel"><h2>2. Level</h2><div class="seg" id="lvseg"></div><p class="note">Questions come from the chosen level of each station.</p></div>
-    <div class="panel"><h2>3. Questions</h2><div class="seg" id="nseg"></div><p class="note" id="navail"></p></div>
+    <div class="panel"><h2>Level</h2><div class="seg" id="lvseg"></div><p class="note">Questions come from the chosen level of each station.</p></div>
+    <div class="panel"><h2>Questions</h2><div class="seg" id="nseg"></div><p class="note" id="navail"></p></div>
   </div>
   <div class="row">
-    <div class="panel"><h2>4. Options</h2>
+    <div class="panel"><h2>Options</h2>
       <label class="chk" id="picwrap"><input type="checkbox" id="pics" checked><span><b>Include picture questions</b><small>&ldquo;What is this?&rdquo; with a photo or drawing</small></span></label>
       <div style="margin-top:10px"><label class="f" for="tsel">Answer timer</label>
       <select id="tsel"><option value="0">Off</option><option value="10">10 seconds</option><option value="15">15 seconds</option><option value="20">20 seconds</option><option value="30">30 seconds</option><option value="45">45 seconds</option></select>
       <p class="note">The timer starts when a team is chosen. Running out counts as a wrong answer.</p></div>
     </div>
     <div class="panel"><h2>How it works</h2>
-      <p style="margin:0 0 6px">Each question is worth <b>10 points</b>. Tap the team that buzzed in (or press the left or right arrow key), then tap the answer they pick.</p>
-      <p style="margin:0 0 6px">If they miss, the other team gets <b>one try</b> at the same question for the same 10 points.</p>
-      <p style="margin:0">If the scores are tied at the end, tie-breaker questions are asked until one team leads.</p>
+      <p style="margin:0 0 6px">Each question is worth <b>10 points</b>. Tap the team that buzzed in, then tap the answer they pick.</p>
+      <p style="margin:0 0 6px">If they miss, another team gets <b>one try</b> at the same question for the same 10 points. With three or more teams, tap which team steals.</p>
+      <p style="margin:0">If teams are tied for the lead at the end, tie-breaker questions are asked, only to the tied teams, until one team leads.</p>
     </div>
-  </div>
-  <div class="ctl" style="justify-content:flex-start"><button class="btn pri" id="tonext" style="font-size:clamp(18px,2vw,26px);padding:14px 28px">Next: choose the teams &rarr;</button></div>
- </div>
- <div id="step2" class="hide">
-  <div class="panel"><h2>Choose the two teams</h2>
-   <p class="note" id="sum" style="margin:0 0 12px"></p>
-   <div class="row">
-    <div><label class="f" for="t1" style="color:var(--B)">Team 1 (blue)</label><select id="t1" class="tsel"></select></div>
-    <div><label class="f" for="t2" style="color:var(--G)">Team 2 (green)</label><select id="t2" class="tsel"></select></div>
-   </div>
-   <p class="note" id="tnote"></p>
   </div>
   <div class="ctl" style="justify-content:flex-start"><button class="btn" id="back">&larr; Back</button><button class="btn pri" id="start" style="font-size:clamp(18px,2vw,26px);padding:14px 28px">Start the competition</button></div>
  </div>
 </section>
 
 <section id="game" class="hide">
-  <div class="score">
-    <div class="team B" id="tB"><span class="nm">Team 1</span><span class="sc" id="sB">0</span></div>
-    <div class="mid"><span id="qno"></span><b id="lvlab"></b><span id="stlab"></span></div>
-    <div class="team G" id="tG"><span class="nm">Team 2</span><span class="sc" id="sG">0</span></div>
-  </div>
+  <div class="scorebar" id="scorebar"></div>
+  <div class="mid"><span id="qno"></span><b id="lvlab"></b><span id="stlab"></span></div>
   <div class="qbox" id="qbox"></div>
   <div class="ctl">
     <button class="btn sm" id="redo" title="Put this question back to the start and undo its points">Redo this question</button>
     <button class="btn sm" id="skip">Skip question</button>
     <button class="btn sm" id="quit">End competition</button>
   </div>
-  <p class="kbd">Keys: left arrow = left team, right arrow = right team, 1 to 4 = answer, Space or Enter = next.</p>
+  <p class="kbd" id="kbd"></p>
 </section>
 
 <section id="end" class="hide end"></section>
@@ -172,13 +189,37 @@ select{font:inherit;padding:8px 10px;border:2px solid var(--line);border-radius:
 <script>
 (function(){
 const $=s=>document.querySelector(s);
-const TEAMS={B:'Boys',G:'Girls'};
 const NAMES=['Boys','Girls','Demolition Dragons','Nuclear Eagles','The Galactics','Moonstone','Night Lilies','Twilight Crystals'];
 const LVN={T:'Beginner',W:'Intermediate',B:'Advanced'};
-const PTS=10, KEY='troop321-compete-v1';
+const PTS=10, KEY='troop321-compete-v2', TKEY='troop321-compete-teams-v1';
+const TCOL=['#1d6fd8','#15803d','#d9480f','#7048e8','#c2255c','#0b7285'];
 let DATA=null, BY={};
 const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
-const esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;');
+const esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/"/g,'&quot;');
+
+/* ---------- avatars ---------- */
+const AVS=[
+ {id:'boy',e:'\u{1F466}',bg:'#bfdbfe',l:'Boy'},{id:'girl',e:'\u{1F467}',bg:'#fbcfe8',l:'Girl'},{id:'explorer',e:'\u{1F9D1}',bg:'#fde68a',l:'Explorer'},
+ {id:'dragon',e:'\u{1F409}',bg:'#fecaca',l:'Dragon'},{id:'eagle',e:'\u{1F985}',bg:'#fed7aa',l:'Eagle'},{id:'galaxy',e:'\u{1FA90}',bg:'#c7d2fe',l:'Galaxy'},
+ {id:'moon',e:'\u{1F319}',bg:'#e0e7ff',l:'Moon'},{id:'lily',e:'\u{1F33A}',bg:'#fbcfe8',l:'Lily'},{id:'crystal',e:'\u{1F48E}',bg:'#cffafe',l:'Crystal'},
+ {id:'wolf',e:'\u{1F43A}',bg:'#e2e8f0',l:'Wolf'},{id:'bear',e:'\u{1F43B}',bg:'#e7d3b8',l:'Bear'},{id:'fox',e:'\u{1F98A}',bg:'#fed7aa',l:'Fox'},
+ {id:'owl',e:'\u{1F989}',bg:'#ddd6c1',l:'Owl'},{id:'shark',e:'\u{1F988}',bg:'#bae6fd',l:'Shark'},{id:'tiger',e:'\u{1F42F}',bg:'#fde68a',l:'Tiger'},
+ {id:'unicorn',e:'\u{1F984}',bg:'#f5d0fe',l:'Unicorn'},{id:'rocket',e:'\u{1F680}',bg:'#fecdd3',l:'Rocket'},{id:'robot',e:'\u{1F916}',bg:'#d1d5db',l:'Robot'},
+ {id:'flame',e:'\u{1F525}',bg:'#fed7aa',l:'Flame'},{id:'bolt',e:'\u26A1',bg:'#fef08a',l:'Lightning'},{id:'tent',e:'\u26FA',bg:'#bbf7d0',l:'Tent'}
+];
+const AVBY={};AVS.forEach(a=>AVBY[a.id]=a);
+const DEFAV={'Boys':'boy','Girls':'girl','Demolition Dragons':'dragon','Nuclear Eagles':'eagle','The Galactics':'galaxy','Moonstone':'moon','Night Lilies':'lily','Twilight Crystals':'crystal'};
+const FUN=['wolf','bear','fox','owl','shark','tiger','unicorn','rocket','robot','flame','bolt','tent'];
+const slug=n=>String(n).toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-+|-+$/g,'');
+const avHTML=(av,s)=>av&&av.src?`<span class="av" style="--s:${s}px"><img src="${esc(av.src)}" alt=""></span>`:`<span class="av" style="--s:${s}px;--bg:${av.bg}">${av.e}</span>`;
+/* a patrol picture is avatars/<patrol-name-with-dashes>.png (or jpg, jpeg, webp, svg) */
+const PIC={};
+function probe(name,cb){
+  const sl=slug(name);if(!sl){cb(null);return}
+  if(sl in PIC){cb(PIC[sl]);return}
+  const ex=['png','jpg','jpeg','webp','svg'];let i=0;
+  (function t(){if(i>=ex.length){PIC[sl]=null;cb(null);return}const u='avatars/'+sl+'.'+ex[i++];const im=new Image();im.onload=()=>{PIC[sl]=u;cb(u)};im.onerror=t;im.src=u})();
+}
 
 /* ---------- load the questions from the trainer page (same site) ---------- */
 function load(){
@@ -198,7 +239,7 @@ function load(){
   setTimeout(()=>fail('Timed out waiting for index.html.'),20000);
 }
 
-/* ---------- setup ---------- */
+/* ---------- stations setup ---------- */
 const cfg={sel:new Set(),lv:'T',n:20,timer:0,pics:true};
 function inLv(lv,L){return (lv||'TWB').includes(L)}
 function stCount(s,L,pics){
@@ -209,17 +250,17 @@ function stCount(s,L,pics){
 function showSetup(){
   $('#step1').classList.remove('hide');$('#step2').classList.add('hide');
   $('#setup').classList.remove('hide');$('#game').classList.add('hide');$('#end').classList.add('hide');
-  $('#subline').textContent='Pick the stations and the level. One team answers each question.';
+  $('#subline').textContent='Choose the teams. One team answers each question.';
   const sv=loadSaved();
   const r=$('#resume');
   if(sv&&sv.refs&&!sv.done){
     r.classList.remove('hide');
-    r.innerHTML=`<b>A competition is in progress.</b> ${LVN[sv.cfg.lv]}, question ${Math.min(sv.i+1,sv.refs.length)} of ${sv.refs.length}. ${esc(sv.names?sv.names[0]:'Boys')} ${sv.sc.B}, ${esc(sv.names?sv.names[1]:'Girls')} ${sv.sc.G}. <div class="ctl" style="justify-content:flex-start"><button class="btn pri" id="rsm">Resume</button> <button class="btn" id="dsc">Discard it</button></div>`;
+    r.innerHTML=`<b>A competition is in progress.</b> ${LVN[sv.cfg.lv]}, question ${Math.min(sv.i+1,sv.refs.length)} of ${sv.refs.length}. ${sv.teams.map((t,k)=>esc(t.name)+' '+sv.sc[k]).join(', ')}. <div class="ctl" style="justify-content:flex-start"><button class="btn pri" id="rsm">Resume</button><button class="btn" id="dsc">Discard it</button></div>`;
     $('#rsm').onclick=()=>resume(sv);
     $('#dsc').onclick=()=>{clearSaved();r.classList.add('hide')};
   }else r.classList.add('hide');
-  if(!$('#stgrid').children.length)buildSetup();
-  refreshSetup();
+  if(!$('#stgrid').children.length){buildSetup();buildTeams();loadTeams()}
+  renderTeams();
 }
 function buildSetup(){
   $('#stgrid').innerHTML=DATA.map(s=>`<label class="chk" data-id="${s.id}"><input type="checkbox" value="${s.id}"><svg class="sic" viewBox="-36 -36 72 72" width="44" height="44" aria-hidden="true"><circle r="32" fill="#fff" stroke="#14202e" stroke-width="4"/><g transform="translate(0,2)">${s.ic}</g></svg><span><b>${esc(s.name)}</b><small></small></span></label>`).join('');
@@ -232,11 +273,6 @@ function buildSetup(){
   $('#nseg').onclick=e=>{const b=e.target.closest('button');if(!b)return;cfg.n=+b.dataset.n;refreshSetup()};
   $('#pics').onchange=e=>{cfg.pics=e.target.checked;refreshSetup()};
   $('#tsel').onchange=e=>{cfg.timer=+e.target.value};
-  $('#tonext').onclick=()=>showTeams();
-  $('#back').onclick=()=>{$('#step2').classList.add('hide');$('#step1').classList.remove('hide')};
-  $('#start').onclick=()=>startGame();
-  for(const id of ['#t1','#t2']){$(id).innerHTML=NAMES.map(n=>`<option>${esc(n)}</option>`).join('');$(id).onchange=checkTeams}
-  $('#t1').value='Boys';$('#t2').value='Girls';
   /* opened from a station: preselect that station and its level */
   try{const qp=new URLSearchParams(location.search),ps=qp.get('station'),pl=qp.get('level');if(pl&&['T','W','B'].includes(pl))cfg.lv=pl;if(ps&&BY[ps])cfg.sel.add(ps)}catch(e){}
 }
@@ -256,21 +292,89 @@ function refreshSetup(){
   const nn=cfg.n?Math.min(cfg.n,total):total;
   $('#stnote').textContent=cfg.sel.size+' station'+(cfg.sel.size==1?'':'s')+' selected';
   $('#navail').textContent=total?`${total} questions available from the chosen stations. This round will use ${nn}.`:'Choose at least one station.';
-  $('#tonext').disabled=!total;
+  $('#start').disabled=!total;
 }
 
-function showTeams(){
-  const total=[...cfg.sel].reduce((a,id)=>a+stCount(BY[id],cfg.lv,cfg.pics),0);
-  const n=cfg.n?Math.min(cfg.n,total):total;
-  $('#sum').textContent=`${LVN[cfg.lv]} level, ${n} questions from ${cfg.sel.size} station${cfg.sel.size==1?'':'s'}${cfg.timer?', '+cfg.timer+' second timer':''}.`;
-  $('#step1').classList.add('hide');$('#step2').classList.remove('hide');checkTeams();
+
+/* ---------- team setup ---------- */
+let N=2, TS=[];
+const nameOf=t=>t.sel==='__custom'?t.custom.trim():t.sel;
+function freeName(used){return NAMES.find(n=>!used.includes(n))||'__custom'}
+function fillTS(){
+  while(TS.length<6){
+    const k=TS.length,nm=freeName(TS.map(t=>t.sel));
+    TS.push({sel:nm,custom:'',av:nm==='__custom'?FUN[k%FUN.length]:(DEFAV[nm]||FUN[k%FUN.length]),manual:false});
+  }
 }
-function checkTeams(){
-  const a=$('#t1').value,b=$('#t2').value;
-  for(const [id,other] of [['#t1',b],['#t2',a]])[...$(id).options].forEach(o=>o.disabled=(o.value===other));
-  const bad=a===b;
-  $('#tnote').textContent=bad?'Choose two different teams.':'';
-  $('#start').disabled=bad;
+function loadTeams(){
+  try{const v=JSON.parse(localStorage.getItem(TKEY)||'null');if(v&&v.N>=2&&v.N<=6&&Array.isArray(v.TS)){N=v.N;TS=v.TS.filter(t=>t&&typeof t.sel==='string').map(t=>({sel:t.sel,custom:String(t.custom||''),av:AVBY[t.av]||t.av==='pic'?t.av:'explorer',manual:!!t.manual}))}}catch(e){}
+  if(TS.length===0)TS=[{sel:'Boys',custom:'',av:'boy',manual:false},{sel:'Girls',custom:'',av:'girl',manual:false}];
+  fillTS();
+}
+function saveTeams(){try{localStorage.setItem(TKEY,JSON.stringify({N,TS}))}catch(e){}}
+function resolve(t){
+  if(t.av==='pic'){const u=PIC[slug(nameOf(t))];if(u)return{src:u}}
+  const a=AVBY[t.av==='pic'?(DEFAV[nameOf(t)]||'explorer'):t.av]||AVBY.explorer;return{e:a.e,bg:a.bg};
+}
+function avGrid(t,k){
+  const pic=PIC[slug(nameOf(t))];
+  let h='';
+  if(pic)h+=`<button class="avb pic" data-k="${k}" data-a="pic" title="Patrol picture" aria-label="Patrol picture" aria-pressed="${t.av==='pic'}">${avHTML({src:pic},44)}</button>`;
+  h+=AVS.map(a=>`<button class="avb" data-k="${k}" data-a="${a.id}" title="${a.l}" aria-label="${a.l}" aria-pressed="${t.av===a.id}">${avHTML(a,44)}</button>`).join('');
+  return h;
+}
+function cardHTML(t,k){
+  const used=TS.slice(0,N).filter((x,i)=>i!==k).map(nameOf);
+  const opts=NAMES.map(n=>`<option value="${esc(n)}"${t.sel===n?' selected':''}${used.includes(n)?' disabled':''}>${esc(n)}</option>`).join('')+`<option value="__custom"${t.sel==='__custom'?' selected':''}>Enter my own name&hellip;</option>`;
+  return `<div class="tcard t${k}" data-k="${k}"><div class="thead"><span class="tlab">Team ${k+1}</span><span id="pv${k}">${avHTML(resolve(t),64)}</span></div>
+  <select data-k="${k}" aria-label="Team ${k+1} name">${opts}</select>
+  <input class="cin${t.sel==='__custom'?'':' hide'}" data-k="${k}" maxlength="24" placeholder="Type the team name" value="${esc(t.custom)}" aria-label="Team ${k+1} custom name">
+  <div class="avlab">Avatar</div><div class="avgrid" id="ag${k}">${avGrid(t,k)}</div></div>`;
+}
+function refreshAv(k){const t=TS[k];$('#pv'+k).innerHTML=avHTML(resolve(t),64);$('#ag'+k).innerHTML=avGrid(t,k)}
+function probeTeam(k){
+  const t=TS[k],nm=nameOf(t);if(!nm)return;
+  probe(nm,u=>{
+    if(!u||nameOf(TS[k])!==nm)return;
+    if(!TS[k].manual&&TS[k].av!=='pic')TS[k].av='pic';
+    if($('#pv'+k))refreshAv(k);
+  });
+}
+function renderTeams(){
+  $('#ncount').innerHTML=[2,3,4,5,6].map(n=>`<button data-n="${n}" aria-pressed="${n===N}">${n} teams</button>`).join('');
+  $('#tcards').innerHTML=TS.slice(0,N).map(cardHTML).join('');
+  validateTeams();
+  for(let k=0;k<N;k++)probeTeam(k);
+}
+function validateTeams(){
+  const names=TS.slice(0,N).map(nameOf),low=names.map(n=>n.toLowerCase());
+  let msg='';
+  if(names.some(n=>!n))msg='Give every team a name.';
+  else if(new Set(low).size!==low.length)msg='Each team needs a different name.';
+  $('#tnote').textContent=msg;$('#tonext').disabled=!!msg;
+}
+function buildTeams(){
+  $('#ncount').onclick=e=>{const b=e.target.closest('button');if(!b)return;N=+b.dataset.n;renderTeams()};
+  $('#tcards').addEventListener('change',e=>{
+    const k=+e.target.dataset.k,t=TS[k];
+    if(e.target.tagName==='SELECT'){
+      t.sel=e.target.value;
+      if(!t.manual)t.av=t.sel==='__custom'?(AVBY[t.av]?t.av:FUN[k%FUN.length]):(DEFAV[t.sel]||FUN[k%FUN.length]);
+      renderTeams();
+      if(t.sel==='__custom'){const i=$(`.cin[data-k="${k}"]`);if(i)i.focus()}
+    }else if(e.target.classList.contains('cin')){t.custom=e.target.value;validateTeams();probeTeam(k)}
+  });
+  $('#tcards').addEventListener('input',e=>{if(e.target.classList.contains('cin')){TS[+e.target.dataset.k].custom=e.target.value;validateTeams()}});
+  $('#tcards').addEventListener('click',e=>{const b=e.target.closest('.avb');if(!b)return;const k=+b.dataset.k;TS[k].av=b.dataset.a;TS[k].manual=true;refreshAv(k)});
+  $('#tonext').onclick=()=>showStations();
+  $('#back').onclick=()=>{$('#step2').classList.add('hide');$('#step1').classList.remove('hide');$('#subline').textContent='Choose the teams. One team answers each question.'};
+  $('#start').onclick=()=>startGame();
+}
+function showStations(){
+  const total=[...cfg.sel].reduce((a,id)=>a+stCount(BY[id],cfg.lv,cfg.pics),0);
+  $('#sum').textContent=N+' teams: '+TS.slice(0,N).map(nameOf).join(', ')+'.';
+  $('#subline').textContent='Pick the stations and the level.';
+  $('#step1').classList.add('hide');$('#step2').classList.remove('hide');refreshSetup();window.scrollTo(0,0);
 }
 /* ---------- building a game ---------- */
 function makeRefs(){
@@ -316,12 +420,15 @@ function findCard(s,ans){
   return best;
 }
 
+
 /* ---------- game state ---------- */
 let G=null, timerId=null, tleft=0;
-function startGame(){
+function startGame(teams){
+  if(!teams){saveTeams();teams=TS.slice(0,N).map(t=>({name:nameOf(t),av:resolve(t)}))}
   const refs=makeRefs();
   const n=cfg.n?Math.min(cfg.n,refs.length):refs.length;
-  G={names:[$('#t1').value,$('#t2').value],cfg:{lv:cfg.lv,timer:cfg.timer,pics:cfg.pics,sel:[...cfg.sel],n},refs:refs.slice(0,n),extra:refs.slice(n),i:0,sc:{B:0,G:0},phase:'pick',team:null,tried:[],wrong:[],start:{B:0,G:0},tb:0,done:false};
+  const z=()=>teams.map(()=>0);
+  G={teams,cfg:{lv:cfg.lv,timer:cfg.timer,pics:cfg.pics,sel:[...cfg.sel],n},refs:refs.slice(0,n),extra:refs.slice(n),i:0,sc:z(),phase:'pick',team:null,tried:[],wrong:[],start:z(),tb:0,tbTeams:null,done:false,result:null};
   save();showGame();
 }
 function resume(sv){
@@ -330,17 +437,15 @@ function resume(sv){
   showGame();
 }
 function save(){try{localStorage.setItem(KEY,JSON.stringify(G))}catch(e){}}
-function loadSaved(){try{const v=JSON.parse(localStorage.getItem(KEY)||'null');return v&&v.refs?v:null}catch(e){return null}}
+function loadSaved(){try{const v=JSON.parse(localStorage.getItem(KEY)||'null');return v&&v.refs&&v.teams?v:null}catch(e){return null}}
 function clearSaved(){try{localStorage.removeItem(KEY)}catch(e){}}
 const cur=()=>G.refs[G.i];
-function applyNames(){const n=G.names||['Boys','Girls'];TEAMS.B=n[0];TEAMS.G=n[1];$('#tB .nm').textContent=n[0];$('#tG .nm').textContent=n[1]}
+const elig=()=>G.tb&&G.tbTeams?G.tbTeams:G.teams.map((t,k)=>k);
 function showGame(){
-  applyNames();
   $('#setup').classList.add('hide');$('#end').classList.add('hide');$('#game').classList.remove('hide');
   $('#subline').textContent=LVN[G.cfg.lv]+' level';
   render();
 }
-function other(t){return t==='B'?'G':'B'}
 function stopTimer(){if(timerId){clearInterval(timerId);timerId=null}}
 function startTimer(){
   stopTimer();if(!G.cfg.timer)return;
@@ -348,55 +453,73 @@ function startTimer(){
   timerId=setInterval(()=>{tleft--;paintTimer();if(tleft<=0){stopTimer();choose(-1)}},1000);
 }
 function paintTimer(){const el=$('#tm');if(el)el.textContent=tleft+'s'}
+const tn=k=>esc(G.teams[k].name);
+function teamBtns(list,hint){
+  const cols=list.length<=3?list.length:list.length===4?2:3;
+  return `<div class="pickteam" style="--cols:${cols}">`+list.map(k=>`<button class="t${k}" data-t="${k}">${avHTML(G.teams[k].av,56)}<span>${tn(k)}<small>${hint(k)}</small></span></button>`).join('')+'</div>';
+}
 
 function render(){
   stopTimer();
-  const r=cur(),h=hydrate(r);
-  $('#sB').textContent=G.sc.B;$('#sG').textContent=G.sc.G;
-  $('#tB').classList.toggle('act',G.phase!=='pick'&&G.phase!=='reveal'&&G.team==='B');
-  $('#tG').classList.toggle('act',G.phase!=='pick'&&G.phase!=='reveal'&&G.team==='G');
-  const total=G.refs.length;
-  $('#qno').textContent=G.tb?('Tie-breaker '+G.tb):('Question '+(G.i+1)+' of '+total);
+  const r=cur(),h=hydrate(r),n=G.teams.length;
+  const active=(G.phase==='answer'||G.phase==='steal')?G.team:null;
+  const sb=$('#scorebar');sb.style.setProperty('--n',n);sb.dataset.n=n;
+  sb.innerHTML=G.teams.map((t,k)=>`<div class="team t${k}${active===k?' act':''}">${avHTML(t.av,n>4?44:56)}<span class="nm">${esc(t.name)}</span><span class="sc">${G.sc[k]}</span></div>`).join('');
+  $('#qno').textContent=G.tb?('Tie-breaker '+G.tb):('Question '+(G.i+1)+' of '+G.refs.length);
   $('#lvlab').textContent=LVN[G.cfg.lv];
   $('#stlab').textContent=h.sname;
+  const tm=G.cfg.timer?'<span class="timer" id="tm"></span>':'';
   let banner='';
-  if(G.phase==='pick')banner='<div class="banner n">Which team is answering?</div>';
-  else if(G.phase==='answer')banner=`<div class="banner ${G.team}"><span>${esc(TEAMS[G.team])}, choose your answer</span>${G.cfg.timer?'<span class="timer" id="tm"></span>':''}</div>`;
-  else if(G.phase==='steal')banner=`<div class="banner ${G.team}"><span>${esc(TEAMS[G.team])} can steal it. One try!</span>${G.cfg.timer?'<span class="timer" id="tm"></span>':''}</div>`;
+  if(G.phase==='pick')banner=`<div class="banner n">${G.tb?'Tie-breaker: only the tied teams can answer. ':''}Which team is answering?</div>`;
+  else if(G.phase==='answer')banner=`<div class="banner t${G.team}"><span class="bl">${avHTML(G.teams[G.team].av,44)}${tn(G.team)}, choose your answer</span>${tm}</div>`;
+  else if(G.phase==='steal')banner=`<div class="banner t${G.team}"><span class="bl">${avHTML(G.teams[G.team].av,44)}${tn(G.team)} can steal it. One try!</span>${tm}</div>`;
+  else if(G.phase==='stealpick')banner=`<div class="banner n">${tn(G.tried[G.tried.length-1])} missed. Which team steals?</div>`;
   const canPick=G.phase==='answer'||G.phase==='steal';
   const opts=r.o.map((o,i)=>{
     let cls='opt',dis=true;
-    if(G.phase==='pick')cls+=' dim';
+    if(G.phase==='pick'||G.phase==='stealpick'){cls+=G.wrong.includes(i)?' gone':' dim'}
     else if(canPick){dis=false;if(G.wrong.includes(i)){cls+=' gone';dis=true}}
-    else{ /* reveal */
-      if(o===h.a)cls+=' ok';else if(G.wrong.includes(i))cls+=' bad';else cls+=' dim';
-    }
+    else{if(o===h.a)cls+=' ok';else if(G.wrong.includes(i))cls+=' bad';else cls+=' dim'}
     return `<button class="${cls}" data-i="${i}" ${dis?'disabled':''}><span class="k">${i+1}</span><span>${o}</span></button>`;
   }).join('');
-  let foot='';
+  let foot='',kb='';
   if(G.phase==='pick'){
-    foot=`<div class="pickteam"><button class="B" data-t="B">${esc(TEAMS.B)}<small>answers (press &larr;)</small></button><button class="G" data-t="G">${esc(TEAMS.G)}<small>answers (press &rarr;)</small></button></div>`;
+    const el=elig();
+    foot=teamBtns(el,k=>n===2?(k===0?'press \u2190':'press \u2192'):'press '+(k+1));
+    kb=n===2?'Keys: left arrow = left team, right arrow = right team, 1 to 4 = answer, Space or Enter = next.':'Keys: 1 to '+n+' = team that buzzed, then 1 to 4 = answer, Space or Enter = next.';
+  }else if(G.phase==='stealpick'){
+    const rem=elig().filter(k=>!G.tried.includes(k));
+    foot=teamBtns(rem,k=>'press '+(k+1))+'<div class="ctl" style="justify-content:flex-start"><button class="btn" id="nosteal">Nobody steals: show the answer</button></div>';
+    kb='Keys: the team number = that team steals.';
   }else if(G.phase==='reveal'){
-    const got=G.result;
-    foot=`<div class="res ${got&&got.team?'ok':'bad'}">${got&&got.team?`${esc(TEAMS[got.team])} ${got.steal?'stole it and scores':'is correct and scores'} ${PTS} points.`:'No points. The correct answer is highlighted.'}</div>`;
+    const got=G.result,won=got&&got.team!=null;
+    foot=`<div class="res ${won?'ok':'bad'}">${won?`${tn(got.team)} ${got.steal?'stole it and scores':'is correct and scores'} ${PTS} points.`:'No points. The correct answer is highlighted.'}</div>`;
     const learn=[];
     if(h.e)learn.push(`<div class="learn"><span class="lab">Why</span><br>${h.e}</div>`);
     if(h.card)learn.push(`<div class="learn"><span class="lab">Learn It card: ${esc(h.card.n)}</span><br>${h.card.u}</div>`);
     foot+=learn.join('');
     const last=G.i>=G.refs.length-1;
     foot+=`<div class="ctl"><button class="btn pri" id="next" style="font-size:clamp(16px,1.8vw,24px);padding:12px 24px">${last?'See the result':'Next question'} &rarr;</button></div>`;
-  }
+    kb='Keys: Space or Enter = next.';
+  }else kb='Keys: 1 to 4 = answer.';
+  $('#kbd').textContent=kb;
   $('#qbox').innerHTML=`<div class="qmeta">${G.tb?'Tie-breaker':'Question '+(G.i+1)}</div>${banner}${h.d?`<div class="qart"><svg viewBox="0 0 200 140" role="img" aria-label="picture">${h.d}</svg></div>`:''}<h2 class="q">${h.q}</h2><div class="opts">${opts}</div>${foot}`;
   if(canPick&&G.cfg.timer)startTimer();
   $('#qbox').querySelectorAll('.opt').forEach(b=>b.onclick=()=>choose(+b.dataset.i));
-  $('#qbox').querySelectorAll('.pickteam button').forEach(b=>b.onclick=()=>pickTeam(b.dataset.t));
+  $('#qbox').querySelectorAll('.pickteam button').forEach(b=>b.onclick=()=>G.phase==='pick'?pickTeam(+b.dataset.t):stealBy(+b.dataset.t));
+  const ns=$('#nosteal');if(ns)ns.onclick=noSteal;
   const nx=$('#next');if(nx)nx.onclick=next;
 }
-function pickTeam(t){
-  if(G.phase!=='pick')return;
-  G.start={B:G.sc.B,G:G.sc.G};
-  G.team=t;G.tried=[t];G.wrong=[];G.phase='answer';save();render();
+function pickTeam(k){
+  if(G.phase!=='pick'||!elig().includes(k))return;
+  G.start=G.sc.slice();
+  G.team=k;G.tried=[k];G.wrong=[];G.phase='answer';save();render();
 }
+function stealBy(k){
+  if(G.phase!=='stealpick'||G.tried.includes(k)||!elig().includes(k))return;
+  G.team=k;G.tried.push(k);G.phase='steal';save();render();
+}
+function noSteal(){if(G.phase!=='stealpick')return;G.result={team:null};G.phase='reveal';save();render()}
 function choose(i){
   if(G.phase!=='answer'&&G.phase!=='steal')return;
   stopTimer();
@@ -408,34 +531,37 @@ function choose(i){
     G.phase='reveal';
   }else{
     if(i>=0)G.wrong.push(i);
-    if(G.phase==='answer'){
-      G.team=other(G.team);G.tried.push(G.team);G.phase='steal';
-    }else{G.result={team:null};G.phase='reveal'}
+    const rem=elig().filter(k=>!G.tried.includes(k));
+    if(rem.length===0){G.result={team:null};G.phase='reveal'}
+    else if(rem.length===1){G.team=rem[0];G.tried.push(rem[0]);G.phase='steal'}
+    else{G.team=null;G.phase='stealpick'}
   }
   save();render();
 }
+function leaders(){const mx=Math.max(...G.sc);return G.sc.map((s,k)=>s===mx?k:-1).filter(k=>k>=0)}
 function next(){
   if(G.phase!=='reveal')return;
   G.i++;
   if(G.i>=G.refs.length){
-    if(G.sc.B===G.sc.G){ /* tie: add a sudden-death question */
+    const ld=leaders();
+    if(ld.length>1){ /* tie for the lead: sudden-death question for the tied teams */
       let r=G.extra.shift();
-      if(!r){const pool=G.refs.filter((x,ix)=>ix<G.refs.length);r=JSON.parse(JSON.stringify(pool[Math.floor(Math.random()*pool.length)]));r.o=shuf(r.o)}
-      G.refs.push(r);G.tb++;
+      if(!r){r=JSON.parse(JSON.stringify(G.refs[Math.floor(Math.random()*G.refs.length)]));r.o=shuf(r.o)}
+      G.refs.push(r);G.tb++;G.tbTeams=ld;
     }else{finish();return}
   }
   G.phase='pick';G.team=null;G.tried=[];G.wrong=[];G.result=null;save();render();
 }
-
 /* ---------- celebration: confetti and fireworks ---------- */
 let fxId=null;
 function stopFx(){if(fxId){cancelAnimationFrame(fxId);fxId=null}const c=document.getElementById('fx');if(c)c.remove()}
-function celebrate(w){
+function tint(hex,a){const n=parseInt(hex.slice(1),16),m=c=>Math.round(c+(255-c)*a);return '#'+[(n>>16)&255,(n>>8)&255,n&255].map(c=>m(c).toString(16).padStart(2,'0')).join('')}
+function celebrate(win){
   stopFx();
   if(window.matchMedia&&matchMedia('(prefers-reduced-motion:reduce)').matches)return;
   const cv=document.createElement('canvas');cv.id='fx';document.body.appendChild(cv);
   const x=cv.getContext('2d');let W=cv.width=innerWidth,H=cv.height=innerHeight;
-  const base=w==='B'?['#1d6fd8','#6aa8f5','#bcd8ff']:w==='G'?['#15803d','#4cc27a','#b6f0cb']:['#1d6fd8','#15803d','#6aa8f5','#4cc27a'];
+  const wc=(win&&win.length?win:[0,1]).map(k=>TCOL[k]);const base=[...wc,...wc.map(c=>tint(c,.45)),...wc.map(c=>tint(c,.75))];
   const cols=[...base,'#ffd43b','#ffffff','#ff9f1c'];
   const P=[];
   const conf=n=>{for(let i=0;i<n;i++)P.push({k:'c',x:Math.random()*W,y:-20-Math.random()*H*.5,vx:(Math.random()-.5)*3,vy:2+Math.random()*4,s:6+Math.random()*8,r:Math.random()*6,vr:(Math.random()-.5)*.3,c:cols[Math.floor(Math.random()*cols.length)],l:1})};
@@ -455,29 +581,35 @@ function celebrate(w){
 function finish(){
   G.done=true;clearSaved();stopTimer();
   $('#game').classList.add('hide');$('#setup').classList.add('hide');
-  const w=G.sc.B>G.sc.G?'B':G.sc.G>G.sc.B?'G':null;
+  const win=leaders(),single=win.length===1;
+  const order=G.teams.map((t,k)=>k).sort((a,b)=>G.sc[b]-G.sc[a]);
+  const rank=k=>1+G.sc.filter(s=>s>G.sc[k]).length;
+  const medal=k=>({1:'\u{1F947}',2:'\u{1F948}',3:'\u{1F949}'}[rank(k)]||'');
   const e=$('#end');e.classList.remove('hide');
   $('#subline').textContent='Final result';
-  e.innerHTML=`<div class="panel"><svg class="trophy" viewBox="0 0 200 200" role="img" aria-label="Trophy"><defs><linearGradient id="gd" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffe680"/><stop offset=".5" stop-color="#ffc400"/><stop offset="1" stop-color="#d99100"/></linearGradient></defs><path d="M50 40C20 40 14 80 52 98M150 40c30 0 36 40-2 58" fill="none" stroke="#d99100" stroke-width="10" stroke-linecap="round"/><path d="M50 30h100v36c0 34-22 56-50 56S50 100 50 66Z" fill="url(#gd)" stroke="#b27800" stroke-width="4"/><path class="shine" d="M64 40h14v44c-10-8-14-24-14-44Z" fill="#fff"/><rect x="90" y="120" width="20" height="30" fill="url(#gd)" stroke="#b27800" stroke-width="3"/><path d="M60 150h80l8 28H52Z" fill="#8a5a2b" stroke="#5c3a18" stroke-width="3"/><rect x="72" y="158" width="56" height="12" rx="3" fill="#ffd43b"/><path d="M100 42l7 15 16 2-12 11 3 16-14-8-14 8 3-16-12-11 16-2Z" fill="#fff6c8" stroke="#b27800" stroke-width="2"/></svg><div class="cong">${w?'Congratulations!':'What a match!'}</div><div class="big ${w||''}">${w?esc(TEAMS[w])+' win!':'It is a tie!'}</div>
-  <div class="stars" aria-hidden="true"><span>⭐</span><span>🎉</span><span>🏆</span><span>🎉</span><span>⭐</span></div>
-  <div class="fin"><div class="B${w==='B'?' win':''}"><div class="n">${esc(TEAMS.B)}</div><div class="s">${G.sc.B}</div></div><div class="G${w==='G'?' win':''}"><div class="n">${esc(TEAMS.G)}</div><div class="s">${G.sc.G}</div></div></div>
+  const big=single?`<div class="big tw t${win[0]}">${tn(win[0])} wins!</div>`:`<div class="big">It is a tie!</div><div class="cong">${win.map(tn).join(' and ')}</div>`;
+  e.innerHTML=`<div class="panel"><svg class="trophy" viewBox="0 0 200 200" role="img" aria-label="Trophy"><defs><linearGradient id="gd" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffe680"/><stop offset=".5" stop-color="#ffc400"/><stop offset="1" stop-color="#d99100"/></linearGradient></defs><path d="M50 40C20 40 14 80 52 98M150 40c30 0 36 40-2 58" fill="none" stroke="#d99100" stroke-width="10" stroke-linecap="round"/><path d="M50 30h100v36c0 34-22 56-50 56S50 100 50 66Z" fill="url(#gd)" stroke="#b27800" stroke-width="4"/><path class="shine" d="M64 40h14v44c-10-8-14-24-14-44Z" fill="#fff"/><rect x="90" y="120" width="20" height="30" fill="url(#gd)" stroke="#b27800" stroke-width="3"/><path d="M60 150h80l8 28H52Z" fill="#8a5a2b" stroke="#5c3a18" stroke-width="3"/><rect x="72" y="158" width="56" height="12" rx="3" fill="#ffd43b"/><path d="M100 42l7 15 16 2-12 11 3 16-14-8-14 8 3-16-12-11 16-2Z" fill="#fff6c8" stroke="#b27800" stroke-width="2"/></svg>
+  <div class="wav">${win.map(k=>avHTML(G.teams[k].av,single?110:80)).join('')}</div>
+  <div class="cong">${single?'Congratulations!':'What a match!'}</div>${big}
+  <div class="stars" aria-hidden="true"><span>\u2B50</span><span>\u{1F389}</span><span>\u{1F3C6}</span><span>\u{1F389}</span><span>\u2B50</span></div>
+  <div class="rank">${order.map(k=>`<div class="rk t${k}${win.includes(k)?' win':''}"><span class="md">${medal(k)}</span>${avHTML(G.teams[k].av,64)}<div class="n">${tn(k)}</div><div class="s">${G.sc[k]}</div></div>`).join('')}</div>
   <p class="note">${LVN[G.cfg.lv]} level, ${G.refs.length} question${G.refs.length==1?'':'s'}${G.tb?' including '+G.tb+' tie-breaker'+(G.tb==1?'':'s'):''}.</p>
-  <div class="ctl" style="justify-content:center"><button class="btn pri" id="again">Play again with the same settings</button><button class="btn" id="cel">🎊 Celebrate again</button><button class="btn" id="newg">New setup</button></div></div>`;
-  $('#again').onclick=()=>{stopFx();e.classList.add('hide');startGame()};
-  $('#cel').onclick=()=>celebrate(w);
-  celebrate(w);
+  <div class="ctl" style="justify-content:center"><button class="btn pri" id="again">Play again with the same teams</button><button class="btn" id="cel">\u{1F38A} Celebrate again</button><button class="btn" id="newg">New setup</button></div></div>`;
+  $('#again').onclick=()=>{stopFx();e.classList.add('hide');startGame(G.teams)};
+  $('#cel').onclick=()=>celebrate(win);
+  celebrate(win);
   $('#newg').onclick=()=>{stopFx();e.classList.add('hide');showSetup()};
 }
 
 /* ---------- controls ---------- */
 $('#redo').onclick=()=>{
   if(!G||G.done)return;
-  if(G.phase!=='pick'){G.sc={B:G.start.B,G:G.start.G}}
+  if(G.phase!=='pick')G.sc=G.start.slice();
   G.phase='pick';G.team=null;G.tried=[];G.wrong=[];G.result=null;save();render();
 };
 $('#skip').onclick=()=>{
   if(!G||G.done)return;
-  if(G.phase!=='pick'&&G.phase!=='reveal')G.sc={B:G.start.B,G:G.start.G};
+  if(G.phase!=='pick'&&G.phase!=='reveal')G.sc=G.start.slice();
   G.phase='reveal';G.result={team:null};G.wrong=[];save();next();
 };
 $('#quit').onclick=()=>{
@@ -486,8 +618,11 @@ $('#quit').onclick=()=>{
 };
 document.addEventListener('keydown',e=>{
   if(!G||G.done||$('#game').classList.contains('hide'))return;
-  const k=e.key.toLowerCase();
-  if(G.phase==='pick'){if(k==='arrowleft')pickTeam('B');else if(k==='arrowright')pickTeam('G')}
+  const k=e.key.toLowerCase(),n=G.teams.length;
+  if(G.phase==='pick'){
+    if(n===2&&k==='arrowleft')pickTeam(0);else if(n===2&&k==='arrowright')pickTeam(1);
+    else if(k>='1'&&k<='6'&&+k<=n)pickTeam(+k-1);
+  }else if(G.phase==='stealpick'){if(k>='1'&&k<='6'&&+k<=n)stealBy(+k-1)}
   else if(G.phase==='answer'||G.phase==='steal'){if(k>='1'&&k<='4')choose(+k-1)}
   else if(G.phase==='reveal'&&(k==='enter'||k===' ')){e.preventDefault();next()}
 });
